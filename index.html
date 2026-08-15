@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLIZA 2026 - A Luz, as Cores e The Dark Side of the Moon</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Configuração do Tailwind (Mantida aqui pois estamos usando CDN) -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'prism-red': '#ff0055',
+            'prism-orange': '#ff7700',
+            'prism-yellow': '#ffdd00',
+            'prism-green': '#00ff66',
+            'prism-cyan': '#00ffff',
+            'prism-blue': '#0066ff',
+            'prism-purple': '#9900ff',
+            'high-contrast-bg': '#000000',
+            'high-contrast-text': '#ffff00',
+            'high-contrast-focus': '#00ffff'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Ligação com o arquivo CSS externo -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen transition-colors duration-200 font-sans leading-relaxed text-base" id="top">
+
+  <!-- Guia de Leitura Visual -->
+  <div id="readingGuide" class="reading-guide" aria-hidden="true"></div>
+
+  <!-- Links de Atalho para Teclado (Skip Links) -->
+  <nav aria-label="Atalhos de Teclado" class="sr-only focus-within:not-sr-only">
+    <div class="bg-yellow-400 text-black p-3 text-center font-bold z-50 fixed top-0 left-0 right-0">
+      <a href="#main-content" class="px-4 py-2 bg-black text-white rounded focus-accessible mr-4">Ir para o conteúdo principal (Alt+1)</a>
+      <a href="#accessibility-controls" class="px-4 py-2 bg-black text-white rounded focus-accessible mr-4">Ir para controles de acessibilidade (Alt+2)</a>
+      <a href="#stations-menu" class="px-4 py-2 bg-black text-white rounded focus-accessible">Ir para Estações da Feira (Alt+3)</a>
+    </div>
+  </nav>
+
+  <!-- BARRA FIXA DE ACESSIBILIDADE E RECURSOS SENSORIAIS -->
+  <header id="accessibility-controls" class="sticky top-0 z-40 bg-slate-900/95 border-b-2 border-cyan-500/50 backdrop-blur-md px-4 py-3 shadow-xl" aria-label="Painel de Acessibilidade">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Identificação Acessível -->
+      <div class="flex items-center space-x-3">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-400 via-pink-500 to-yellow-400 flex items-center justify-center font-black text-black text-sm" aria-hidden="true">
+          PR
+        </div>
+        <span class="font-bold text-lg tracking-wide text-cyan-300">
+          FLIZA 2026 <span class="text-xs font-normal text-slate-300 block sm:inline">| SEED-PR &bull; IFA Tecnologias</span>
+        </span>
+      </div>
+
+      <!-- Controles Principais de Acessibilidade -->
+      <div class="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Ferramentas de Ajuste Visual e Sonoro">
+        
+        <!-- Tamanho do Texto -->
+        <div class="flex items-center bg-slate-800 rounded-lg p-1 border border-slate-700" role="group" aria-label="Tamanho da Fonte">
+          <button id="btnTextMinus" onclick="changeFontSize(-1)" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 rounded text-sm font-bold focus-accessible" title="Diminuir texto (A-)" aria-label="Diminuir tamanho do texto">
+            A-
+          </button>
+          <button id="btnTextReset" onclick="resetFontSize()" class="px-2 py-1 text-xs hover:bg-slate-700 rounded focus-accessible" title="Tamanho normal" aria-label="Restaurar tamanho padrão do texto">
+            100%
+          </button>
+          <button id="btnTextPlus" onclick="changeFontSize(1)" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 rounded text-sm font-bold focus-accessible" title="Aumentar texto (A+)" aria-label="Aumentar tamanho do texto">
+            A+
+          </button>
+        </div>
+
+        <!-- Seletor de Contraste -->
+        <div class="relative inline-block">
+          <label for="themeSelect" class="sr-only">Modo de Contraste</label>
+          <select id="themeSelect" onchange="applyTheme(this.value)" class="bg-slate-800 text-cyan-300 border border-cyan-500/50 rounded-lg px-3 py-1.5 text-sm font-medium focus-accessible cursor-pointer">
+            <option value="dark"> Tema Prisma Escuro (Padrão)</option>
+            <option value="high-contrast"> Alto Contraste (Preto/Amarelo)</option>
+            <option value="light"> Modo Claro (Alto Brilho)</option>
+            <option value="monochrome">Preto e Branco</option>
+          </select>
+        </div>
+
+        <!-- Alternar Fonte Legível / Dislexia -->
+        <button onclick="toggleReadableFont()" id="btnFontToggle" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-1.5 rounded-lg text-sm flex items-center space-x-1 focus-accessible" aria-pressed="false" title="Alternar para fonte espaçada legível">
+          <i class="fa-solid fa-font" aria-hidden="true"></i>
+          <span>Fonte Ampla</span>
+        </button>
+
+        <!-- Leitor de Tela Embutido (Text to Speech) -->
+        <button onclick="toggleSpeechReader()" id="btnSpeechToggle" class="bg-pink-600 hover:bg-pink-500 text-white font-semibold px-3 py-1.5 rounded-lg text-sm flex items-center space-x-2 focus-accessible shadow-lg shadow-pink-600/30" aria-pressed="false" title="Ativar leitura por voz de qualquer texto ao clicar">
+          <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+          <span id="speechStatusText">Ouvir Página (Voz)</span>
+        </button>
+
+        <!-- Player do Som Imersivo (Pink Floyd Heartbeat Synth) -->
+        <button onclick="toggleAudioImmerse()" id="btnAudioImmerse" class="bg-cyan-600 hover:bg-cyan-500 text-white font-semibold px-3 py-1.5 rounded-lg text-sm flex items-center space-x-2 focus-accessible" aria-pressed="false" title="Ativar experiência sonora da sala temática (Batidas do Coração)">
+          <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+          <span id="audioStatusText">Som de Batida (OFF)</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="main-content" class="max-w-6xl mx-auto px-4 py-8 space-y-12" tabindex="-1">
+
+    <!-- BANNER HERO - CONCEITO DO PROJETO -->
+    <section class="relative bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-cyan-500/40 rounded-3xl p-6 md:p-10 overflow-hidden shadow-2xl" aria-labelledby="hero-title">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center space-x-2 bg-cyan-950/80 border border-cyan-500/50 text-cyan-300 px-4 py-1.5 rounded-full text-sm font-semibold">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            <span>Projeto Integrador IFA &bull; Ensino Médio Paranaense</span>
+          </div>
+
+          <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white">
+            A Luz, as Cores e <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-yellow-400 to-cyan-400">
+              The Dark Side of the Moon
+            </span>
+          </h1>
+
+          <p class="text-lg text-slate-300 leading-relaxed">
+            Seja bem-vindo à <strong class="text-white">Sala Temática Imersiva e Interativa</strong> desenvolvida para a Feira Literária (FLIZA). Uma experiência interdisciplinar que integra <strong>Física, Robótica, Programação e Tecnociência</strong> para explorar a natureza da luz, os fenômenos ópticos e a conscientização sobre a <strong>baixa visão e acessibilidade universal</strong>.
+          </p>
+
+          <div class="flex flex-wrap gap-4 pt-2">
+            <button onclick="readText('Resumo da proposta: A sala temática une o lendário álbum do Pink Floyd à física de Isaac Newton, criando uma experiência imersiva com luzes, sons e tecnologia acessível para pessoas com deficiência visual.')" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-5 py-3 rounded-xl flex items-center space-x-2 focus-accessible transition-all">
+              <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+              <span>Ouvir Resumo do Projeto</span>
+            </button>
+
+            <a href="#stations-menu" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-semibold px-5 py-3 rounded-xl flex items-center space-x-2 focus-accessible">
+              <i class="fa-solid fa-compass" aria-hidden="true"></i>
+              <span>Explorar Estações Imersivas</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Ilustração do Prisma Acessível e Interativo -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center p-6 bg-slate-950/80 rounded-2xl border border-slate-800 prism-glow">
+          <svg viewBox="0 0 300 220" class="w-full h-auto max-w-xs" aria-label="Ilustração vetorial do prisma do Pink Floyd refractando luz branca em sete cores do espectro" role="img">
+            <title>Prisma de dispersão de luz</title>
+            <!-- Feixe de luz branca entrando -->
+            <line x1="10" y1="130" x2="115" y2="105" stroke="#ffffff" stroke-width="4" stroke-dasharray="2 2" />
+            <text x="20" y="120" fill="#ffffff" font-size="10" font-weight="bold">Luz Branca Incidente</text>
+            
+            <!-- Triângulo do Prisma -->
+            <polygon points="150,30 230,170 70,170" fill="rgba(0, 255, 255, 0.1)" stroke="#00ffff" stroke-width="3" />
+            <text x="135" y="115" fill="#00ffff" font-size="12" font-weight="bold">Prisma</text>
+
+            <!-- Feixe colorido refratado de saída -->
+            <polygon points="120,105 290,50 290,170" fill="url(#rainbowGrad)" opacity="0.85" />
+            
+            <defs>
+              <linearGradient id="rainbowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ff0055" />
+                <stop offset="16%" stop-color="#ff7700" />
+                <stop offset="33%" stop-color="#ffdd00" />
+                <stop offset="50%" stop-color="#00ff66" />
+                <stop offset="66%" stop-color="#00ffff" />
+                <stop offset="83%" stop-color="#0066ff" />
+                <stop offset="100%" stop-color="#9900ff" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <p class="text-xs text-slate-400 text-center mt-3">
+            Figura 1: Dispersão da Luz Branca através do Prisma de Cristal (Inspirado na capa de <em>The Dark Side of the Moon</em>).
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO RÁPIDA DE ESTAÇÕES DA SALA TEMÁTICA -->
+    <section id="stations-menu" aria-labelledby="stations-heading" class="scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto mb-8 space-y-2">
+        <h2 id="stations-heading" class="text-2xl sm:text-3xl font-extrabold text-cyan-300">
+          Circuito da Sala Imersiva (Rotação Guiada)
+        </h2>
+        <p class="text-slate-300">
+          Navegue pelas estações interativas preparadas pelas turmas do Ensino Médio para a comunidade escolar:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Card Estação 1 -->
+        <a href="#station-1" class="group bg-slate-900 border-2 border-slate-800 hover:border-pink-500 p-6 rounded-2xl transition-all focus-accessible block">
+          <div class="w-12 h-12 bg-pink-500/20 text-pink-400 rounded-xl flex items-center justify-center text-xl font-bold mb-4 group-hover:bg-pink-500 group-hover:text-black transition-colors">
+            01
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2 group-hover:text-pink-400">
+            Recepção e Sensibilização
+          </h3>
+          <p class="text-slate-400 text-sm">
+            Arte, música, as batidas de coração do Pink Floyd e a ambientação sensorial inicial.
+          </p>
+        </a>
+
+        <!-- Card Estação 2 -->
+        <a href="#station-2" class="group bg-slate-900 border-2 border-slate-800 hover:border-yellow-400 p-6 rounded-2xl transition-all focus-accessible block">
+          <div class="w-12 h-12 bg-yellow-500/20 text-yellow-400 rounded-xl flex items-center justify-center text-xl font-bold mb-4 group-hover:bg-yellow-400 group-hover:text-black transition-colors">
+            02
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2 group-hover:text-yellow-400">
+            Estação de Óptica e Visão
+          </h3>
+          <p class="text-slate-400 text-sm">
+            Simulador interativo do Prisma, espectro visível, refração e conscientização sobre Baixa Visão.
+          </p>
+        </a>
+
+        <!-- Card Estação 3 -->
+        <a href="#station-3" class="group bg-slate-900 border-2 border-slate-800 hover:border-cyan-400 p-6 rounded-2xl transition-all focus-accessible block">
+          <div class="w-12 h-12 bg-cyan-500/20 text-cyan-400 rounded-xl flex items-center justify-center text-xl font-bold mb-4 group-hover:bg-cyan-400 group-hover:text-black transition-colors">
+            03
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400">
+            Robótica & Protótipo RGB
+          </h3>
+          <p class="text-slate-400 text-sm">
+            Experimentos com circuitos elétricos, fitas LED RGB e síntese de cores manipulada por alunos.
+          </p>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ESTAÇÃO 1: SENSIBILIZAÇÃO E PINK FLOYD -->
+    <section id="station-1" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 scroll-mt-24" aria-labelledby="st1-title">
+      <div class="flex items-center space-x-3 border-b border-slate-800 pb-4">
+        <span class="px-3 py-1 bg-pink-500/20 text-pink-400 font-bold rounded-lg text-sm">Estação 01</span>
+        <h2 id="st1-title" class="text-2xl font-bold text-white">Recepção, Arte e Sensibilização Musical</h2>
+        <button onclick="readSection('station-1')" class="ml-auto bg-slate-800 hover:bg-slate-700 text-pink-400 p-2 rounded-lg text-sm font-semibold focus-accessible flex items-center space-x-1" title="Ouvir Estação 1">
+          <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+          <span class="sr-only sm:not-sr-only">Ouvir</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-4">
+          <h3 class="text-xl font-semibold text-pink-300">O Conceito: The Dark Side of the Moon</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Lançado em 1973 pela banda britânica <strong>Pink Floyd</strong>, o álbum aborda temas como a empatia, o tempo, os conflitos humanos e os sentidos. A icônica capa, criada pelo estúdio <em>Hipgnosis</em>, baseou-se em uma fotografia de um prisma projetando cores sobre uma partitura musical.
+          </p>
+          <p class="text-slate-300 leading-relaxed">
+            Na entrada da nossa sala temática, os visitantes são recebidos com a reprodução das batidas de coração sintetizadas (presentes na faixa de abertura <em>"Speak to Me"</em>), preparando a percepção auditiva para entender que a luz e o som são ambas formas de ondas.
+          </p>
+          
+          <div class="bg-slate-950 p-4 rounded-xl border border-pink-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <p class="font-bold text-pink-400 text-sm">Simulador do Ritmo Cardíaco Imersivo</p>
+              <p class="text-xs text-slate-400">Sinta o pulso de som baixo criado com sintetizador Web Audio API</p>
+            </div>
+            <button onclick="toggleAudioImmerse()" class="bg-pink-600 hover:bg-pink-500 text-white font-bold px-4 py-2 rounded-lg text-sm focus-accessible shrink-0">
+              <i class="fa-solid fa-heart-pulse mr-1" aria-hidden="true"></i> Ligar/Desligar Som
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+          <h4 class="font-bold text-slate-200 flex items-center space-x-2">
+            <i class="fa-solid fa-headphones text-pink-400" aria-hidden="true"></i>
+            <span>Audiodescrição do Ambiente Sensorial</span>
+          </h4>
+          <p class="text-sm text-slate-300 italic bg-slate-900 p-4 rounded-lg border-l-4 border-pink-500">
+            "A sala encontra-se na penumbra. Um raio laser visível incide sobre um prisma cristalino no centro do espaço. À medida que as batidas rítmicas ecoam no ambiente, o feixe se divide nas cores vermelho, laranja, amarelo, verde, ciano, azul e violeta, projetando-se nas paredes e orientando o piso tátil para navegação."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTAÇÃO 2: FÍSICA E OPTICA - SIMULADOR INTERATIVO ACESSÍVEL -->
+    <section id="station-2" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-8 scroll-mt-24" aria-labelledby="st2-title">
+      <div class="flex items-center space-x-3 border-b border-slate-800 pb-4">
+        <span class="px-3 py-1 bg-yellow-500/20 text-yellow-400 font-bold rounded-lg text-sm">Estação 02</span>
+        <h2 id="st2-title" class="text-2xl font-bold text-white">Física & Tecnociência: O Espectro e a Baixa Visão</h2>
+        <button onclick="readSection('station-2')" class="ml-auto bg-slate-800 hover:bg-slate-700 text-yellow-400 p-2 rounded-lg text-sm font-semibold focus-accessible flex items-center space-x-1" title="Ouvir Estação 2">
+          <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+          <span class="sr-only sm:not-sr-only">Ouvir</span>
+        </button>
+      </div>
+
+      <!-- Explicação Científica -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800">
+          <h3 class="font-bold text-yellow-400 text-lg mb-2"><i class="fa-solid fa-wave-square mr-2" aria-hidden="true"></i>Ondulatória e Luz</h3>
+          <p class="text-sm text-slate-300">
+            A luz visível é uma onda eletromagnética. Cada cor corresponde a um comprimento de onda específico: o vermelho possui comprimentos maiores (~700 nm) e o violeta menores (~400 nm).
+          </p>
+        </div>
+
+        <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800">
+          <h3 class="font-bold text-yellow-400 text-lg mb-2"><i class="fa-solid fa-glasses mr-2" aria-hidden="true"></i>Refração e Óptica</h3>
+          <p class="text-sm text-slate-300">
+            Ao passar do ar para o vidro do prisma, a velocidade da luz diminui. Como cada cor refrata (desvia) em um ângulo ligeiramente diferente, a luz branca se decompõe no espectro visível.
+          </p>
+        </div>
+
+        <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800">
+          <h3 class="font-bold text-yellow-400 text-lg mb-2"><i class="fa-solid fa-eye mr-2" aria-hidden="true"></i>Anatomia e Baixa Visão</h3>
+          <p class="text-sm text-slate-300">
+            A retina contém fotorreceptores (cones para cores e bastonetes para luminosidade). Alterações nessas células ou nas estruturas do olho podem resultar em acromatopsia ou baixa visão.
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERATIVO: SIMULADOR DE FILTROS DE VISÃO E PRISMA -->
+      <div class="bg-slate-950 p-6 rounded-2xl border-2 border-yellow-500/40 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="text-xl font-extrabold text-white">Laboratório Interativo de Espectro & Filtros de Visão</h3>
+            <p class="text-sm text-slate-400">Escolha uma condição visual para experimentar como diferentes percepções enxergam a decomposição da luz:</p>
+          </div>
+
+          <!-- Controles de Filtros de Visão -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Simular Filtro de Visão">
+            <button onclick="setVisionFilter('normal')" id="btnFilterNormal" class="px-3 py-1.5 bg-yellow-500 text-black font-bold text-sm rounded-lg focus-accessible">
+              Visão Típica
+            </button>
+            <button onclick="setVisionFilter('protanopia')" id="btnFilterProtan" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm rounded-lg border border-slate-700 focus-accessible">
+              Daltonismo (Protanopia)
+            </button>
+            <button onclick="setVisionFilter('low-vision')" id="btnFilterLow" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm rounded-lg border border-slate-700 focus-accessible">
+              Visão Turva / Baixa Visão
+            </button>
+            <button onclick="setVisionFilter('achromatopsia')" id="btnFilterAchro" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm rounded-lg border border-slate-700 focus-accessible">
+              Acromatopsia (Monocromático)
+            </button>
+          </div>
+        </div>
+
+        <!-- Canvas / Display do Espectro -->
+        <div id="spectrumContainer" class="relative w-full h-48 bg-black rounded-xl border border-yellow-500/50 overflow-hidden">
+           <div class="absolute inset-0 bg-gradient-to-r from-red-500 via-yellow-400 to-blue-500 opacity-90 transition-all duration-500"></div>
+           <div class="absolute inset-0 flex items-center justify-center">
+              <span class="bg-black/70 px-4 py-2 rounded text-sm text-yellow-300 border border-yellow-500/50">Espectro Simulado</span>
+           </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- ESTAÇÃO 3: ROBÓTICA & PROTÓTIPO RGB -->
+    <section id="station-3" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-8 scroll-mt-24" aria-labelledby="st3-title">
+      <div class="flex items-center space-x-3 border-b border-slate-800 pb-4">
+        <span class="px-3 py-1 bg-cyan-500/20 text-cyan-400 font-bold rounded-lg text-sm">Estação 03</span>
+        <h2 id="st3-title" class="text-2xl font-bold text-white">Robótica & Protótipo RGB</h2>
+        <button onclick="readSection('station-3')" class="ml-auto bg-slate-800 hover:bg-slate-700 text-cyan-400 p-2 rounded-lg text-sm font-semibold focus-accessible flex items-center space-x-1" title="Ouvir Estação 3">
+          <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+          <span class="sr-only sm:not-sr-only">Ouvir</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        
+        <!-- Texto da Estação -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-semibold text-cyan-300">A Cor como Luz: Sistema RGB</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Diferente das tintas, onde a mistura de todas as cores resulta no preto (sistema CMYK), na luz, a mistura das cores primárias vermelho (Red), verde (Green) e azul (Blue) resulta no branco.
+          </p>
+          <p class="text-slate-300 leading-relaxed">
+            Nesta estação, explore a galeria de fotos para ver como os alunos desenvolveram circuitos automatizados com fitas de LED e microcontroladores Arduino para sintetizar as cores na prática.
+          </p>
+        </div>
+
+        <!-- CARROSSEL DE IMAGENS -->
+        <div class="bg-slate-950 p-2 sm:p-4 rounded-2xl border border-slate-800 relative w-full overflow-hidden group shadow-lg">
+          
+        <!-- Trilho do Carrossel (onde as imagens deslizam) -->
+          <div id="carouselTrack" class="flex transition-transform duration-500 ease-out" style="transform: translateX(0%);">
+            
+            <!-- Foto 1 -->
+            <div class="w-full flex-shrink-0 px-2">
+              <img src="foto1.jpg" alt="Descrição da foto 1" class="w-full h-64 object-cover rounded-xl border border-slate-700">
+            </div>
+            
+            <!-- Foto 2 -->
+            <div class="w-full flex-shrink-0 px-2">
+              <img src="foto2.jpg" alt="Descrição da foto 2" class="w-full h-64 object-cover rounded-xl border border-slate-700">
+            </div>
+            
+            <!-- Foto 3 -->
+            <div class="w-full flex-shrink-0 px-2">
+              <img src="foto3.jpg" alt="Descrição da foto 3" class="w-full h-64 object-cover rounded-xl border border-slate-700">
+            </div>
+            
+            <!-- Foto 4 -->
+            <div class="w-full flex-shrink-0 px-2">
+              <img src="foto4.jpg" alt="Descrição da foto 4" class="w-full h-64 object-cover rounded-xl border border-slate-700">
+            </div>
+
+            <!-- Foto 5 -->
+            <div class="w-full flex-shrink-0 px-2">
+              <img src="foto5.jpg" alt="Descrição da foto 5" class="w-full h-64 object-cover rounded-xl border border-slate-700">
+            </div>
+
+            <!-- Vídeo 6 (Novo!) -->
+            <div class="w-full flex-shrink-0 px-2">
+              <video controls class="w-full h-64 bg-black object-contain rounded-xl border border-slate-700">
+                <source src="video.mp4" type="video/mp4">
+                Seu navegador não suporta a reprodução deste vídeo.
+              </video>
+            </div>
+
+          </div>
+
+          <!-- Botões de Navegação (Setas) -->
+          <button onclick="moveCarousel(-1)" class="absolute left-4 top-[45%] bg-black/70 hover:bg-cyan-500 text-white w-10 h-10 rounded-full flex items-center justify-center focus-accessible transition-all border border-slate-600 hover:border-cyan-400" aria-label="Anterior">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button onclick="moveCarousel(1)" class="absolute right-4 top-[45%] bg-black/70 hover:bg-cyan-500 text-white w-10 h-10 rounded-full flex items-center justify-center focus-accessible transition-all border border-slate-600 hover:border-cyan-400" aria-label="Próximo">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+
+          <!-- Bolinhas indicadoras -->
+          <div class="absolute bottom-4 left-0 right-0 flex justify-center space-x-2 pointer-events-none">
+            <span id="dot-0" class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_5px_#00ffff]"></span>
+            <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-slate-600/80 border border-slate-400"></span>
+            <span id="dot-2" class="w-2.5 h-2.5 rounded-full bg-slate-600/80 border border-slate-400"></span>
+            <span id="dot-3" class="w-2.5 h-2.5 rounded-full bg-slate-600/80 border border-slate-400"></span>
+            <span id="dot-4" class="w-2.5 h-2.5 rounded-full bg-slate-600/80 border border-slate-400"></span>
+            <span id="dot-5" class="w-2.5 h-2.5 rounded-full bg-slate-600/80 border border-slate-400"></span> <!-- Bolinha do vídeo -->
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Ligação com o arquivo JavaScript externo (Sempre no final do body) -->
+  <script src="script.js"></script>
+</body>
+</html>

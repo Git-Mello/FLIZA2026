@@ -1,0 +1,79 @@
+/* Estilos Customizados de Acessibilidade */
+.focus-accessible:focus {
+  outline: 4px solid #00ffff !important;
+  outline-offset: 4px !important;
+}
+
+/* Modo de Alto Contraste Amarelo sobre Preto */
+body.theme-high-contrast {
+  background-color: #000000 !important;
+  color: #ffff00 !important;
+}
+body.theme-high-contrast * {
+  background-color: #000000 !important;
+  color: #ffff00 !important;
+  border-color: #ffff00 !important;
+  box-shadow: none !important;
+}
+body.theme-high-contrast button, 
+body.theme-high-contrast a {
+  border: 2px solid #ffff00 !important;
+}
+body.theme-high-contrast button:focus, 
+body.theme-high-contrast a:focus {
+  outline: 4px solid #00ffff !important;
+  background-color: #333300 !important;
+}
+
+/* Fonte Dislexia / Legibilidade Aumentada */
+body.readable-font {
+  font-family: 'Courier New', Courier, monospace, sans-serif !important;
+  letter-spacing: 0.08em;
+  line-height: 1.8 !important;
+}
+
+/* Animação do Prisma */
+@keyframes pulseGlow {
+  0%, 100% { filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.6)); }
+  50% { filter: drop-shadow(0 0 30px rgba(255, 0, 255, 0.8)); }
+}
+.prism-glow {
+  animation: pulseGlow 4s infinite ease-in-out;
+}
+
+/* Linhas de guia de leitura */
+.reading-guide {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: rgba(255, 255, 0, 0.2);
+  pointer-events: none;
+  z-index: 9999;
+  display: none;
+  border-top: 2px solid yellow;
+  border-bottom: 2px solid yellow;
+}
+
+/* Modo Claro (Alto Brilho) */
+body.theme-light {
+  background-color: #f8fafc !important; /* Fundo cinza bem clarinho */
+}
+
+/* Força os textos que eram brancos/cinzas a ficarem escuros */
+body.theme-light .text-white,
+body.theme-light .text-slate-100,
+body.theme-light .text-slate-200,
+body.theme-light .text-slate-300,
+body.theme-light .text-slate-400 {
+  color: #0f172a !important; /* Azul escuro quase preto */
+}
+
+/* Transforma os cards e áreas escuras em blocos brancos */
+body.theme-light .bg-slate-950,
+body.theme-light .bg-slate-900,
+body.theme-light .bg-slate-800 {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
